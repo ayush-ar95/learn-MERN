@@ -76,7 +76,7 @@ app.post("/api/users", async (req, res) => {
 // /api/users/:id
 // get, put, delete, patch
 
-app.route("/app/user/:id")
+app.route("/api/user/:id")
     .get(async (rep, res) => {
         const user = await User.findById(rep.params.id);
         if (!user)
