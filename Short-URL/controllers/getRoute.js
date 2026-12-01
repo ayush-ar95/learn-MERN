@@ -20,7 +20,7 @@ async function handleGetURLById(req, res) {
 
     let url = entry.redirectURL;
 
-    if (!url.startsWith("http://") || !url.startsWith("https://")) {
+    if (!url.startsWith("http://") && !url.startsWith("https://")) {
         url = "http://" + url;
     }
 

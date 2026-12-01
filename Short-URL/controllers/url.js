@@ -13,7 +13,13 @@ async function handleGenerateNewShortURL(req, res) {
         visitHistory: [],
     });
 
-    return res.status(201).json({ id: shortID });
+    // after creating the url we are rendering back to the home page with the shortID.
+    return res.render("home", {
+        id: shortID,
+    });
+
+    // here we were sending json.
+    // return res.status(201).json({ id: shortID });
 }
 
 async function handlerGetAnalytics(req, res) {
