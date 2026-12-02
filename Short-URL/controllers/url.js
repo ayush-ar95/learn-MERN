@@ -13,13 +13,43 @@ async function handleGenerateNewShortURL(req, res) {
         visitHistory: [],
     });
 
+    const allurls = await URL.find({});
+
     // after creating the url we are rendering back to the home page with the shortID.
     return res.render("home", {
         id: shortID,
+        urls: allurls,
     });
 
     // here we were sending json.
     // return res.status(201).json({ id: shortID });
+}
+
+async function handleGetURLById(req, res) {
+    const shortId = req.params.id;
+    const entry = await URL.findOneAndUpdate(
+        {
+            shortId
+        },
+        {
+            $push: {
+                visitHistory: {
+                    timestamp: Date.now(),
+                }
+            }
+        });
+
+    if (!entry) {
+        return res.status(404).json({ error: " Short URL not found" });
+    }
+
+    let url = entry.redirectURL;
+
+    if (!url.startsWith("http://") && !url.startsWith("https://")) {
+        url = "http://" + url;
+    }
+
+    return res.redirect(url);
 }
 
 async function handlerGetAnalytics(req, res) {
@@ -34,4 +64,5 @@ async function handlerGetAnalytics(req, res) {
 module.exports = {
     handleGenerateNewShortURL,
     handlerGetAnalytics,
+    handleGetURLById,
 };
