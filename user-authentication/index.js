@@ -1,6 +1,9 @@
 const express = require("express");
 const path = require("path");
+const cookieParser = require("cookie-parser");
+
 const { connectToMongoDB } = require("./connect");
+const { restrictToLoggedinUserOnly, checkAuth } = require("./middlewares/auth");
 
 // routes
 const urlRoute = require("./routes/url");
@@ -10,7 +13,7 @@ const userRoute = require("./routes/user");
 const app = express();
 const PORT = 8004;
 
-connectToMongoDB("mongodb://localhost:27017/short-url")
+connectToMongoDB("mongodb://localhost:27017/user-authentication")
     .then(() => console.log("Mongodb connected at Port: 27017"))
     .catch(err => console.log(err));
 
@@ -24,9 +27,11 @@ app.set("views", path.resolve("./views"));
 app.use(express.json());
 // to parse form data
 app.use(express.urlencoded({ extended: false }));
+app.use(cookieParser());
 
-app.use("/", staticRoute); // this will be visible on homepage, so it is static
-app.use("/url", urlRoute); // this will handle the creation, analytics of routes and fetching of url.
+app.use("/", checkAuth, staticRoute); // this will be visible on homepage, so it is static
+// inline middleware.
+app.use("/url", restrictToLoggedinUserOnly, urlRoute); // this will handle the creation, analytics of routes and fetching of url.
 app.use("/user", userRoute); // this will handle login and signup of user.
 
 // Catch-all 404 handler (MUST be placed AFTER all other routes)
