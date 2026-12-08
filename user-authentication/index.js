@@ -2,6 +2,7 @@ const express = require("express");
 const path = require("path");
 const cookieParser = require("cookie-parser");
 
+// methods
 const { connectToMongoDB } = require("./connect");
 const { restrictToLoggedinUserOnly, checkAuth } = require("./middlewares/auth");
 
@@ -27,6 +28,7 @@ app.set("views", path.resolve("./views"));
 app.use(express.json());
 // to parse form data
 app.use(express.urlencoded({ extended: false }));
+// to parse cookies
 app.use(cookieParser());
 
 app.use("/", checkAuth, staticRoute); // this will be visible on homepage, so it is static
