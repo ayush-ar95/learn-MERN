@@ -1,12 +1,20 @@
-// hashmap -(analogy: its the diary in which the valet boy keeps the records of each car and token).
-const sessionIdToUserMap = new Map();
+const jwt = require("jsonwebtoken");
+const secret = "Ayush!@#$%12345";
 
-function setUser(id, user) {
-    sessionIdToUserMap.set(id, user);
+function setUser(user) {
+    return jwt.sign({
+        _id: user._id,
+        email: user.email,
+    }, secret);
 }
 
-function getUser(id) {
-    return sessionIdToUserMap.get(id);
+function getUser(token) {
+    if (!token) return null;
+    try {
+        return jwt.verify(token, secret);
+    } catch (error) {
+        return null;
+    }
 }
 
 module.exports = {
