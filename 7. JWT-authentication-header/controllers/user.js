@@ -21,15 +21,9 @@ async function handleUserLogin(req, res) {
         return res.render("login", { error: "Invalid username or password" });
     }
 
-    // using cookies to pass the token
-    // const token = setUser(user);
-    // res.cookie("uid", token);
-    // return res.redirect("/");
-
     // using header to pass token
 
     const token = setUser(user);
-    console.log(token);
     return res.json({token});
 }
 
