@@ -4,8 +4,14 @@
   "description": "small project for learing file handling.",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "start": "nodemon index.js"
   },
   "author": "ayush ranjan",
-  "license": "ISC"
+  "license": "ISC",
+  "dependencies": {
+    "ejs": "^7.0.2",
+    "express": "^5.3.0",
+    "multer": "^2.5.0",
+    "nodemon": "^3.1.14"
+  }
 }
