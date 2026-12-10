@@ -1,7 +1,7 @@
 const { getUser } = require("../service/auth")
 
 // this function soft check the user
-// authorization using header.
+// authentication using header.
 // function checkForAuthentication(req, res, next) {
 //     const authorizationHeaderValue = req.headers["authorization"];
 //     req.user = null;
@@ -15,7 +15,7 @@ const { getUser } = require("../service/auth")
 //     return next();
 // }
 
-// authorization using cookies.
+// authentication using cookies.
 function checkForAuthentication(req, res, next) {
     const tokenCookie = req.cookies?.token;
     req.user = null;
