@@ -1,0 +1,11 @@
+{
+  "name": "9.-filehandling-multer",
+  "version": "1.0.0",
+  "description": "small project for learing file handling.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "author": "ayush ranjan",
+  "license": "ISC"
+}
